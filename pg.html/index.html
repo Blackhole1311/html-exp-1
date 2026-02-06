@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kharar Mohali PG Rentals - Best PG Accommodations in Kharar Mohali</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 20px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .search-box {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .search-box button {
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .search-box button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .filters {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .filter-group {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .filter-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .filter-group select {
+            width: 100%;
+            padding: 0.6rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 0.95rem;
+        }
+
+        .listings {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 20px;
+        }
+
+        .listings h2 {
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            color: #333;
+        }
+
+        .property-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .property-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .property-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .property-image {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .property-image::after {
+            content: '📷';
+            font-size: 3rem;
+        }
+
+        .property-info {
+            padding: 1.5rem;
+        }
+
+        .property-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .property-location {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .property-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .property-amenities {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .amenity {
+            background: #f0f0f0;
+            padding: 0.3rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: #667eea;
+        }
+
+        .property-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .property-price span {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .btn-contact {
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .btn-contact:hover {
+            opacity: 0.9;
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 20px;
+            margin-top: 3rem;
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-detail {
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .contact-detail div:first-child {
+            font-size: 1.5rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border: none;
+            border-radius: 6px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .contact-form button {
+            width: 100%;
+            padding: 0.8rem;
+            background: white;
+            color: #667eea;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: transform 0.2s;
+        }
+
+        .contact-form button:hover {
+            transform: translateY(-2px);
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem 20px;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 0.7;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .property-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">🏠 PG Rentals</div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#listings">Listings</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Find Your Perfect PG in Kharar & Mohali</h1>
+            <p>Discover affordable and comfortable paying guest spaces in the heart of Kharar & Mohali</p>
+            <div class="search-box">
+                <input type="text" placeholder="Search in Kharar & Mohali...">
+                <button>Search Properties</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters -->
+    <div class="filters">
+        <div class="filter-group">
+            <label for="city">Area</label>
+            <select id="city">
+                <option>All Areas</option>
+                <option>Kharar</option>
+                <option>Mohali</option>
+                <option>Nayagaon</option>
+                <option>Mullanpur</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label for="type">Room Type</label>
+            <select id="type">
+                <option>All Types</option>
+                <option>Single Room</option>
+                <option>Shared Room</option>
+                <option>Entire Place</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label for="price">Max Price (₹)</label>
+            <select id="price">
+                <option>Any Price</option>
+                <option>Below 5,000</option>
+                <option>5,000 - 10,000</option>
+                <option>10,000 - 15,000</option>
+                <option>Above 15,000</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Listings Section -->
+    <section class="listings" id="listings">
+        <h2>Available Properties</h2>
+        <div class="property-grid">
+            <!-- Property Card 1 -->
+            <div class="property-card">
+                <div class="property-image"></div>
+                <div class="property-info">
+                    <div class="property-title">Cozy Room in Kharar</div>
+                    <div class="property-location">📍 Kharar Market Area</div>
+                    <div class="property-details">
+                        <span>🛏️ 1 Bed</span>
+                        <span>🚿 Shared Bath</span>
+                    </div>
+                    <div class="property-amenities">
+                        <span class="amenity">WiFi</span>
+                        <span class="amenity">AC</span>
+                        <span class="amenity">Kitchen</span>
+                    </div>
+                    <div class="property-price">₹8,000 <span>/month</span></div>
+                    <button class="btn-contact">Contact Owner</button>
+                </div>
+            </div>
+
+            <!-- Property Card 2 -->
+            <div class="property-card">
+                <div class="property-image"></div>
+                <div class="property-info">
+                    <div class="property-title">Shared Room in Nayagaon</div>
+                    <div class="property-location">📍 Nayagaon, Mohali</div>
+                    <div class="property-details">
+                        <span>🛏️ Shared Bed</span>
+                        <span>🚿 Shared Bath</span>
+                    </div>
+                    <div class="property-amenities">
+                        <span class="amenity">WiFi</span>
+                        <span class="amenity">Furnished</span>
+                    </div>
+                    <div class="property-price">₹6,500 <span>/month</span></div>
+                    <button class="btn-contact">Contact Owner</button>
+                </div>
+            </div>
+
+            <!-- Property Card 3 -->
+            <div class="property-card">
+                <div class="property-image"></div>
+                <div class="property-info">
+                    <div class="property-title">Premium Single Room</div>
+                    <div class="property-location">📍 Mohali City Center</div>
+                    <div class="property-details">
+                        <span>🛏️ 1 Bed</span>
+                        <span>🚿 Private Bath</span>
+                    </div>
+                    <div class="property-amenities">
+                        <span class="amenity">WiFi</span>
+                        <span class="amenity">AC</span>
+                        <span class="amenity">Kitchen</span>
+                        <span class="amenity">Gym</span>
+                    </div>
+                    <div class="property-price">₹12,000 <span>/month</span></div>
+                    <button class="btn-contact">Contact Owner</button>
+                </div>
+            </div>
+
+            <!-- Property Card 4 -->
+            <div class="property-card">
+                <div class="property-image"></div>
+                <div class="property-info">
+                    <div class="property-title">Modern Studio Apartment</div>
+                    <div class="property-location">📍 Kharar Business District</div>
+                    <div class="property-details">
+                        <span>🛏️ 1 Bed</span>
+                        <span>🚿 Private Bath</span>
+                    </div>
+                    <div class="property-amenities">
+                        <span class="amenity">WiFi</span>
+                        <span class="amenity">AC</span>
+                        <span class="amenity">Parking</span>
+                    </div>
+                    <div class="property-price">₹15,000 <span>/month</span></div>
+                    <button class="btn-contact">Contact Owner</button>
+                </div>
+            </div>
+
+            <!-- Property Card 5 -->
+            <div class="property-card">
+                <div class="property-image"></div>
+                <div class="property-info">
+                    <div class="property-title">Bright Room with Balcony</div>
+                    <div class="property-location">📍 Mullanpur, Mohali</div>
+                    <div class="property-details">
+                        <span>🛏️ 1 Bed</span>
+                        <span>🚿 Shared Bath</span>
+                    </div>
+                    <div class="property-amenities">
+                        <span class="amenity">WiFi</span>
+                        <span class="amenity">Natural Light</span>
+                    </div>
+                    <div class="property-price">₹7,500 <span>/month</span></div>
+                    <button class="btn-contact">Contact Owner</button>
+                </div>
+            </div>
+
+            <!-- Property Card 6 -->
+            <div class="property-card">
+                <div class="property-image"></div>
+                <div class="property-info">
+                    <div class="property-title">Luxury PG with Amenities</div>
+                    <div class="property-location">📍 VIP Road, Kharar</div>
+                    <div class="property-details">
+                        <span>🛏️ 1 Bed</span>
+                        <span>🚿 Private Bath</span>
+                    </div>
+                    <div class="property-amenities">
+                        <span class="amenity">WiFi</span>
+                        <span class="amenity">AC</span>
+                        <span class="amenity">Gym</span>
+                        <span class="amenity">Pool</span>
+                    </div>
+                    <div class="property-price">₹18,000 <span>/month</span></div>
+                    <button class="btn-contact">Contact Owner</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Get In Touch</h3>
+                <div class="contact-detail">
+                    <div>📍</div>
+                    <div>
+                        <strong>Address</strong><br>
+                        Plot 45, Kharar Main Road, Kharar, Punjab - 140301
+                    </div>
+                </div>
+                <div class="contact-detail">
+                    <div>📞</div>
+                    <div>
+                        <strong>Phone</strong><br>
+                        +91-7654346578
+                    </div>
+                </div>
+                <div class="contact-detail">
+                    <div>✉️</div>
+                    <div>
+                        <strong>Email</strong><br>
+                        info@kharar-mohali-pg.com
+                    </div>
+                </div>
+                <div class="contact-detail">
+                    <div>⏰</div>
+                    <div>
+                        <strong>Working Hours</strong><br>
+                        Monday - Friday: 9 AM - 6 PM<br>
+                        Saturday: 10 AM - 4 PM
+                    </div>
+                </div>
+            </div>
+            <form class="contact-form">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <input type="text" placeholder="Phone Number" required>
+                <textarea placeholder="Message or Inquiry..." required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#listings">Properties</a>
+                <a href="#contact">Contact</a>
+                <a href="#">About Us</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms & Conditions</a>
+            </div>
+            <p>&copy; 2026 Kharar Mohali PG Rentals. All rights reserved. | Your trusted partner in finding perfect accommodation in Kharar & Mohali</p>
+        </div>
+    </footer>
+
+    <script>
+        // Add smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Contact form submission
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you shortly.');
+            this.reset();
+        });
+
+        // Contact owner button
+        document.querySelectorAll('.btn-contact').forEach(btn => {
+            btn.addEventListener('click', function() {
+                alert('Property owner contact information will be shared after verification.');
+            });
+        });
+
+        // Search functionality
+        document.querySelector('.search-box button').addEventListener('click', function() {
+            const searchTerm = document.querySelector('.search-box input').value;
+            if (searchTerm) {
+                alert('Searching for properties in: ' + searchTerm);
+            }
+        });
+    </script>
+</body>
+</html>
